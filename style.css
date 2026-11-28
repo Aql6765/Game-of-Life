@@ -148,6 +148,25 @@ input[type="number"]:focus {
     border-color: #93dd1d;
 }
 
+select {
+    font-family: "PhantomSans", sans-serif;
+    font-size: 24px;
+    height: 50px;
+    width: 200px;
+    color: #FAFAFA;
+    background-color: #090909;
+    border: 1px solid #FAFAFA;
+    padding: 8px 12px;
+    border-radius: 4px;
+    outline: none;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+select.changed {
+    border-color: #93dd1d;
+}
+
 .errorMsg {
     color: #f90f0f;
     display: none;

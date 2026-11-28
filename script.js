@@ -15,6 +15,7 @@ const customColumns = document.querySelector("#customColumns");
 const applyCustomSize = document.querySelector(".applyCustomSize");
 const errorMsg = document.querySelector(".errorMsg");
 const flavorText = document.querySelector(".flavorText");
+const presets = document.getElementById("presets");
 const flavorTextList = [
     "Hello!! :3",
     "Life finds a way.",
@@ -133,13 +134,13 @@ function drawLine(x1, y1, x2, y2) {
 }
 function countNeighbors(row, column) {
     let aliveNeighbors = 0;
-    for (let r = -1; r <= 1; r++) {
-        for (let c = -1; c <= 1; c++) {
-            if (r === 0 && c === 0) {
+    for (let dr = -1; dr <= 1; dr++) {
+        for (let dc = -1; dc <= 1; dc++) {
+            if (dr === 0 && dc === 0) {
                 continue;
             }
-            const neighborRow = row + r;
-            const neighborColumn = column + c;
+            const neighborRow = (row + dr + rows) % rows;
+            const neighborColumn = (column + dc + columns) % columns;
             if (neighborRow >= 0 && neighborRow < rows && neighborColumn >= 0 && neighborColumn < columns) {
                 if (grid[neighborRow][neighborColumn] === true) {
                     aliveNeighbors += 1
@@ -194,6 +195,26 @@ function resetSim() {
     startButton.classList.remove("run");
     generation = 0;
     genNumText.textContent = generation;
+    presets.value = "";
+    presets.classList.remove("changed");
+}
+function drawPattern(pattern) {
+    const startRow = Math.floor((rows - pattern.length) / 2);
+    const startColumn = Math.floor((columns - pattern[0].length) / 2);
+    simRunning = false;
+    errorMsg.style.display = "none";
+    clearInterval(simInterval);
+    createGrid();
+    startButton.textContent = "Start";
+    startButton.classList.remove("run");
+    generation = 0;
+    genNumText.textContent = generation;
+    for (let r = 0; r < pattern.length; r++) {
+        for (let c = 0; c < pattern[r].length; c++) {
+            grid[startRow + r][startColumn + c] = pattern[r][c]
+        }
+    }
+    drawGrid();
 }
 createGrid();
 drawGrid();
@@ -285,7 +306,64 @@ randomButton.addEventListener("click", () => {
         randomGrid();
         drawGrid();
     }
-})
+});
+presets.addEventListener("change", () => {
+    const pattern = {
+        blinker: [[true, true, true]],
+        glider: [[false, true, false], [false, false, true], [true, true, true]],
+        toad: [[false, true, true, false], [true, false, false, false], [false, false, false, true], [false, true, true, false]],
+        pulsar: [[false, false, true, true, true, false, false, false, true, true, true, false, false],
+        [false, false, false, false, false, false, false, false, false, false, false, false, false],
+        [true, false, false, false, false, true, false, true, false, false, false, false, true],
+        [true, false, false, false, false, true, false, true, false, false, false, false, true],
+        [true, false, false, false, false, true, false, true, false, false, false, false, true],
+        [false, false, true, true, true, false, false, false, true, true, true, false, false],
+        [false, false, false, false, false, false, false, false, false, false, false, false, false],
+        [false, false, true, true, true, false, false, false, true, true, true, false, false],
+        [true, false, false, false, false, true, false, true, false, false, false, false, true],
+        [true, false, false, false, false, true, false, true, false, false, false, false, true],
+        [true, false, false, false, false, true, false, true, false, false, false, false, true],
+        [false, false, false, false, false, false, false, false, false, false, false, false, false],
+        [false, false, true, true, true, false, false, false, true, true, true, false, false]],
+        rPentomino: [[false, true, true], [true, true, false], [false, true, false]],
+        acorn: [[false, true, false, false, false, false, false],
+        [false, false, false, true, false, false, false],
+        [true, true, false, false, true, true, true]],
+        LWSS: [[false, true, false, false, true],
+        [true, false, false, false, false],
+        [true, false, false, false, true],
+        [true, true, true, true, false]],
+        MWSS: [[false, false, false, true, false, false],
+        [false, true, false, false, false, true],
+        [true, false, false, false, false, false],
+        [true, false, false, false, false, true],
+        [true, true, true, true, true, false]],
+        HWSS: [
+            "..OO...",
+            "O....O.",
+            "......O",
+            "O.....O",
+            ".OOOOOO"
+        ].map(row => [...row].map(cell => cell === "O")),
+        gliderGun: [
+            "........................O...........",
+            "......................O.O...........",
+            "............OO......OO............OO",
+            "...........O...O....OO............OO",
+            "OO........O.....O...OO..............",
+            "OO........O...O.OO....O.O...........",
+            "..........O.....O.......O...........",
+            "...........O...O....................",
+            "............OO......................"
+        ].map(row => [...row].map(cell => cell === "O"))
+    };
+    pattern.LWSS = pattern.LWSS.map(row => [...row].reverse());
+    pattern.MWSS = pattern.MWSS.map(row => [...row].reverse());
+    const selectedPreset = presets.value;
+    presets.classList.add("changed");
+    console.log(selectedPreset, pattern[selectedPreset]);
+    drawPattern(pattern[selectedPreset]);
+});
 speedSlider.addEventListener("input", () => {
     const interval = 510 - speedSlider.value;
     if (simRunning === true) {
@@ -296,7 +374,7 @@ speedSlider.addEventListener("input", () => {
             genNumText.textContent = generation;
         }, interval);
     }
-})
+});
 startButton.addEventListener("click", () => {
     const interval = 510 - speedSlider.value;
     if (simRunning === false) {

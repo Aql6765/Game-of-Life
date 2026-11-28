@@ -1,2 +1,1 @@
-Hello! This is my own version of Conway's Game of Life, built and shipped to PHANTOM and filmed for Day One Of. I don't know what to write here, so just enjoy it!
-Not finished yet...
+Made with <3 by @Aql on Slack. For Embassy and Day One of. Style inspired from my OC, same fonts used by Hack Club (Or Lemmen & Phantom Sans)
