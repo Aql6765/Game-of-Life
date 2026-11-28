@@ -37,7 +37,7 @@ const flavorTextList = [
     "You have exactly 10 seconds before they revolt."
 ];
 if (Math.floor(Math.random() * 1000) === 999) {
-    flavorText.textContent = "H-Hey... Are you there? I'm the missing 20th message... The cells are after me... They can track me through this, find me at alpy.zip/thecells."
+    flavorText.textContent = "H-Hey... Are you there? I'm the missing 20th message... The cells are after me... They can track me through this, find me at ȃ̴̡̧̢̟͉̗̭͕̪̬͇͍͎̙̘̝̮͎̪̭̟̱͇͈̜͓̄̑͆̒̏̋̉͆͒̾͆͌̀̿͑̿̀̀̈͘̚̕ļ̶̛̮̦͑̈́̑̆̉̋͗̂̔́̎̐͑̑͒̿̈̋̏͘p̵̨̨̡̡̡̨̛̯̮̞̩͇̲̯͓̻̬͕͕̘͍̬̯̘̬̭̯̹͕̟̩̖͍͇̽̒̀̉̃͌̈́́͆̊̿̊͗̌͑̐̅͜ͅy̴̢̛̬͇̪͍̯̞̰̭̺͉̮̬̬͖̣̒́͛̇́͋̓̾̈̍͗̃̈́̐̚̚͝͠.̵̛̭̣͈̯̱̭̟͉̓̋̈́̒̓̅͐̎͝͝͝z̵̡͖͉̞͙͉͎̮͖̭̬̹̩͍̹͇̰̟̻̫͙̺̖͍̮̮̦̝̲̠̤̙̜̭̠̫͆̓̽͑̏͌̀̅̍̂̉͑̓̐̈́̇͑̃͘͜i̶̡̛̬̲̪̻͙͉̝̩̟̳̭̙͖̬̪͍̞͊̍̎̀̀̋̀̾̇̄͗͊̉̽̂̃̓̌͆̃͂̍̀̆͠p̷̡̢̛̰͚̰͔̹̝̳͓̯͖͙̫͈̲̪̦̝͉̘̙̞̣̼̗̗̑͌̓͒̓͊͛͆̄̾̊̈́̈͛̍̀̔͆͊̽̾̉́̍̉͋̈̌̚̕͠͠͝͝ͅͅ, the password is =dQw4w9WgXcQ."
 } else {
     flavorText.textContent = flavorTextList[Math.floor(Math.random() * flavorTextList.length)]
 };

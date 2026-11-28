@@ -5,7 +5,7 @@
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
     <title>Game of Life</title>
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
     <meta charset="UTF-8" />
 </head>
 
@@ -31,11 +31,38 @@
         <button class="clearButton">Clear</button>
         <button class="randomButton">Random</button>
         <br>
-        <label for="speedSlider" style="color: #FAFAFA; font-size: 18px;">Speed:</label>
+        <label for="speedSlider" style="color: #FAFAFA; font-size: 20px;">Speed: (Higher = faster)</label>
         <input type="range" min="10" max="500" value="125" class="speedSlider">
         <br>
         <button class="startButton">Start</button>
         <button class="stepButton">Step</button>
+        <br>
+        <br>
+        <h2 style="font-weight: bold; color: #FAFAFA; font-size: 24px;">About</h2>
+        <p style="color: #FAFAFA; font-size: 20px;">The Game of Life is a cellular automaton created by the British
+            mathematician John H. Conway in 1970. <br>
+            It consists of a grid of cells, following a basic set of rules that determine the state of the cells in the
+            next "generation" of the game.
+            <br>
+            <br>
+            The rules are:
+            <br>
+            1. Any live cell with fewer than two live neighbours dies from underpopulation.
+            <br>
+            2. Any live cell with two or three live neighbours lives on to the next generation.
+            <br>
+            3. Any live cell with more than three live neighbours dies from overpopulation.
+            <br>
+            4. Any dead cell with exactly three live neighbours becomes a live cell through reproduction.
+            <br><br>
+            Made with &lt;3 by <a href="https://hackclub.slack.com/team/U0BLMDEHKT2" style="color: #93dd1d;">@Aql</a> on
+            Slack. For Embassy
+            and Day One of. Style
+            inspired from my OC, same fonts used by <a href="https://hackclub.com/" style="color: #93dd1d;">Hack
+                Club</a>.
+            <br>
+            <a href="https://github.com/Aql6765/Game-of-Life" style="color: #93dd1d;">GitHub Repo</a>
+        </p>
     </footer>
 </body>
 

@@ -1,25 +1,54 @@
+@font-face {
+    font-family: "OrLemmen";
+    src: url("assets/OrLemmen.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "PhantomSans";
+    src: url("assets/PhantomSans0.8-Regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
 body {
     background-color: #0A0A0A;
-    font-family: 'Geist', sans-serif;
+    font-family: "PhantomSans", sans-serif;
     font-size: 45px;
     display: flex;
     text-align: center;
     align-items: center;
     flex-direction: column;
-    height: 100vh;
+    min-height: 100vh;
+    height: auto;
     gap: 3px;
     margin: 4px;
 }
 
+body::after {
+    content: "";
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    background: linear-gradient(to bottom, transparent, #0A0A0A);
+    pointer-events: none;
+    z-index: 100;
+}
+
 header {
     color: #FAFAFA;
+    font-family: "OrLemmen", sans-serif;
 }
 
 .sim {
     background-color: #282828;
-    height: 75vh;
-    width: min(900px, 98vw);
+    height: min(450px, 75vh);
+    width: min(800px, 98vw);
     border-radius: 10px;
+    flex-shrink: 0.1;
 }
 
 canvas {
@@ -29,8 +58,10 @@ canvas {
 }
 
 button {
+    font-family: "PhantomSans", sans-serif;
+    font-size: 18px;
     height: 50px;
-    width: 80px;
+    width: 100px;
     color: #FAFAFA;
     background-color: #090909;
     border: 1px solid #FAFAFA;
@@ -93,6 +124,8 @@ input[type="range"]::-moz-range-thumb {
 }
 
 input[type="number"] {
+    font-family: "PhantomSans", sans-serif;
+    font-size: 24px;
     width: 100px;
     height: 50px;
     box-sizing: border-box;
